@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Horizon | Interactive Event Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Event Horizon</h1>
+        <p class="tagline">Discover, plan and manage upcoming events in one place.</p>
+      </div>
+      <span class="header-badge">Interactive Web App</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-labelledby="manage-heading">
+      <div class="search-wrap">
+        <label for="searchInput">Search events</label>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search events by name or date..."
+          autocomplete="off"
+        />
+      </div>
+
+      <form id="eventForm" class="event-form" novalidate>
+        <h2 id="manage-heading">Add a new event</h2>
+
+        <div class="field">
+          <label for="eventName">Event name</label>
+          <input type="text" id="eventName" placeholder="e.g. Web Development Workshop" />
+        </div>
+
+        <div class="field">
+          <label for="eventDate">Event date</label>
+          <input type="date" id="eventDate" />
+        </div>
+
+        <div class="field field-wide">
+          <label for="eventDescription">Event description</label>
+          <textarea
+            id="eventDescription"
+            rows="3"
+            placeholder="Write a short description of the event..."
+          ></textarea>
+        </div>
+
+        <p id="formWarning" class="warning" role="alert" hidden>
+          Please fill in all fields: event name, event date and event description.
+        </p>
+
+        <button type="submit" class="btn btn-primary">Add Event</button>
+      </form>
+    </section>
+
+    <section class="events-section" aria-labelledby="events-heading">
+      <div class="section-head">
+        <h2 id="events-heading">Upcoming and past events</h2>
+        <p id="eventCount" class="event-count" aria-live="polite"></p>
+      </div>
+      <div id="eventList" class="event-grid"></div>
+      <p id="emptyMessage" class="empty-message" hidden>No events match your search.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Asad Ullah</p>
+      <p class="footer-note">Event Horizon | Web Technologies Assignment</p>
+    </div>
+  </footer>
+</body>
+</html>
